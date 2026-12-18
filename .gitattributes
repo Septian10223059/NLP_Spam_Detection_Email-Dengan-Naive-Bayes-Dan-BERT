@@ -1,0 +1,1 @@
+hasil_model/bert_spam/model.safetensors filter=lfs diff=lfs merge=lfs -text
