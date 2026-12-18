@@ -7,6 +7,24 @@ from nltk.tokenize import word_tokenize
 from nltk.stem import PorterStemmer
 
 
+# Memastikan resource NLTK tersedia
+def setup_nltk():
+    resources = {
+        "corpora/stopwords": "stopwords",
+        "tokenizers/punkt": "punkt",
+        "tokenizers/punkt_tab": "punkt_tab",
+    }
+
+    for resource_path, package_name in resources.items():
+        try:
+            nltk.data.find(resource_path)
+        except LookupError:
+            nltk.download(package_name, quiet=True)
+
+
+# Jalankan pemeriksaan sebelum menggunakan resource NLTK
+setup_nltk()
+
 # Menggunakan stopword bahasa Inggris sesuai notebook
 english_stopwords = set(stopwords.words("english"))
 
